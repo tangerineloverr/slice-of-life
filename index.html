@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3e2618">
+<meta name="description" content="오늘의 나를 재료로 고르고, 내 속도로 굽고, 한 입 맛보며 간직하는 작은 피자 가게.">
+<title>인생피자 · Slice of Life</title>
+<link rel="icon" id="favicon" href="data:,">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.39.3/dist/galmuri.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="sprites.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<canvas id="bg" width="320" height="180" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="brand">
+    <canvas id="brand-icon" width="8" height="8" aria-hidden="true"></canvas>
+    <div><strong id="brand-name">인생피자</strong><small>SLICE OF LIFE</small></div>
+  </div>
+  <div class="tagline" id="tagline">오늘의 나를 한 판에.</div>
+  <div class="top-buttons">
+    <button type="button" class="chip" id="lang" aria-label="Switch to English">EN</button>
+    <button type="button" class="chip" id="sound" aria-pressed="false">♪ OFF</button>
+  </div>
+</header>
+
+<section class="bubble-row" aria-label="가게 주인">
+  <canvas id="curtain-icon" width="16" height="16" aria-hidden="true"></canvas>
+  <div class="bubble" id="bubble" role="button" tabindex="0">
+    <span class="bubble-name" id="host-name">가게 주인</span>
+    <p id="bubble-text" aria-live="polite"></p>
+    <span class="bubble-more" id="bubble-more" aria-hidden="true">▼</span>
+  </div>
+</section>
+
+<main class="board">
+  <section class="panel kitchen" aria-labelledby="stage-caption">
+    <div class="panel-tab" id="kitchen-tab">나의 작은 피자 가게</div>
+    <p class="stage-caption" id="stage-caption"></p>
+    <div class="stage" id="stage">
+      <canvas id="pizza" width="140" height="140" aria-label=""></canvas>
+      <div class="doc-wrap" id="doc" hidden></div>
+      <div class="oven-bar" id="oven-bar" hidden><div class="oven-track"><i id="oven-fill"></i></div></div>
+    </div>
+    <div class="ingredients">
+      <div class="ing-head"><span id="ing-title">오늘의 재료</span><span id="ing-count"></span></div>
+      <ul id="ing-list"></ul>
+    </div>
+  </section>
+
+  <section class="panel talk" aria-labelledby="q-title">
+    <div class="panel-tab menu-tab" id="talk-tab">MENU</div>
+    <div class="progress" id="progress"></div>
+    <div class="chapter" id="chapter"></div>
+    <h1 class="q-title" id="q-title"></h1>
+    <p class="q-sub" id="q-sub"></p>
+    <div id="controls"></div>
+    <div class="actions" id="actions"></div>
+    <p class="footnote" id="footnote"></p>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
